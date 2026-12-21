@@ -2,8 +2,7 @@
 
 ## This is a fork of the original project, which now appears to be unmaintained. I'll get on reviving it ASAP.
 
-### Join the matrix room! [Link](https://matrix.to/#/!KLox7xvnQDOamLEPFU_42Jh2VCGPqq4GS2bswwAFPl8?via=matrix.org)
-### Matrix room code: !KLox7xvnQDOamLEPFU_42Jh2VCGPqq4GS2bswwAFPl8
+### Join the [matrix room[(https://matrix.to/#/#nilch:matrix.org)!
 
 A not-for-profit-style search engine with no ads, no AI, and all DuckDuckGo bangs. See [nilch.xyz](https://nilch.xyz) and try it out! This domain is not yet live, give me just a bit and it'll be alive again!
 
