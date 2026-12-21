@@ -1,5 +1,7 @@
 # nilch
 
+## This is a fork of the original project, which now appears to be unmaintained. I'll get on reviving it ASAP.
+
 A not-for-profit-style search engine with no ads, no AI, and all DuckDuckGo bangs. See [nilch.org](https://nilch.org) and try it out!
 
 nilch currently gets its results from other engines, however a new index and query engine is in the works.
