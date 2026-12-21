@@ -2,7 +2,7 @@
 
 ## This is a fork of the original project, which now appears to be unmaintained. I'll get on reviving it ASAP.
 
-A not-for-profit-style search engine with no ads, no AI, and all DuckDuckGo bangs. See [nilch.org](https://nilch.org) and try it out! Domain will soon change to nilch.xyz as part of the revival efforts.
+A not-for-profit-style search engine with no ads, no AI, and all DuckDuckGo bangs. See [nilch.org](https://nilch.xyz) and try it out! This domain is not yet live, give me just a bit and it'll be alive again!
 
 nilch currently gets its results from other engines, however a new index and query engine is in the works.
 
@@ -14,7 +14,7 @@ You may need to tinker a little bit to set up your own instance, however I inten
 
 ## Donations
 
-nilch runs in a not-for-profit-style manner. This means that it's able to operate without selling your data, serving you ads, or charging you money. Unfortunately, the project is not very cheap to maintain, so your donations would be very appreciated to keep the project lasting longer! Donate [here](https://buymeacoffee.com/nilch). New donations will be set up soon, this link is for UnmappedStack (donate to him anyways!)
+nilch runs in a not-for-profit-style manner. This means that it's able to operate without selling your data, serving you ads, or charging you money. Donations help out a ton, and I'll be setting them up very soon.
 
 ## License
 
