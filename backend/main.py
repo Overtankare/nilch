@@ -73,15 +73,14 @@ def get_web_results(query: str, safe_search: str, is_videos: str, page: int, lan
     return None
 
 def get_img_results(query: str, backend: str, safe_search: str):
-    if safe_search == "strict":
-        safe_search = "on"
-    else:
-        safe_search = "off"
-    if backend == "bing" or backend == "duckduckgo":
+    safe_search = "on" if safesearch == "strict" else "off"
+    results = DDGS().images(query=query, max_results=200, backend="bing", safesearch=safe_search)
+    try:
         results = DDGS().images(query=query, max_results=200, backend=backend, safesearch=safe_search)
-    else:
-        results = DDGS().images(query=query, max_results=200, backend="duckduckgo", safesearch=safe_search)
-    return results
+        return results
+    except Exception as e:
+        app.logger.exception("Image search failed")
+        return []
 
 def get_infobox(web_results, query):
     # Check if the user is trying to get a maths equation done
@@ -178,12 +177,13 @@ def results():
 @app.route("/api/images")
 def images():
     query = request.args.get("q")
+    backend = request.args.get("engine", "bing")
     safe_search = request.args.get("safe")
     if (query == None):
         return "noquery"
     if (safe_search == None):
         safe_search = "strict"
-    results = get_img_results(query, safe_search)
+    results = get_img_results(query, backend, safe_search)
     if (results == None):
         return "noresults"
     return results

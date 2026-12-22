@@ -56,21 +56,20 @@ function handleSearch(e) {
 // Wrap async code in IIFE
 (async function() {
 	try {
-		const url = "https://nilch-backend.onrender.com/api/images?q=" + encodedQuery
-			+ "&safe=" + safeSearch;
-        const response = await getUrlContents(url);
-        if (response == "noquery") {
-            document.getElementById("results").innerHTML = '<p>There was an error, please try again: noquery</p>';
-            return;
-        } else if (response == "noresults") {
-            document.getElementById("results").innerHTML = '<p>There was an error, please try again: noresults</p>';
-            return;
-        }
-        const searchResults = JSON.parse(response);
-        
-        for (let result = 0; result < searchResults.length; result++) {
-            const imageItem = document.createElement('div');
-            imageItem.className = 'image-item';
+		const url = `https://nilch-backend.onrender.com/api/images?q=${encodedQuery}&safe=${safeSearch}`;
+		const response = await getUrlContents(url);
+		if (response == "noquery") {
+			document.getElementById("results").innerHTML = '<p>There was an error, please try again: noquery</p>';
+			return;
+		} else if (response == "noresults") {
+			document.getElementById("results").innerHTML = '<p>There was an error, please try again: noresults</p>';
+			return;
+		}
+		const searchResults = JSON.parse(response);
+
+		for (let result = 0; result < searchResults.length; result++) {
+			const imageItem = document.createElement('div');
+			imageItem.className = 'image-item';
             const link = document.createElement('a');
             link.href = searchResults[result].image;
             const imageWrapper = document.createElement('div');
