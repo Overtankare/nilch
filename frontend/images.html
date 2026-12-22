@@ -248,15 +248,31 @@
         body.light-mode .safe-toggle:hover {
             background-color: #f3f4f6;
         }
-
-        @media (max-width: 768px) {
-            .theme-toggle {
-                display: none;
-            }
-            main {
-                margin-left: 5px;
-            }
-        }
+	@media (max-width: 768px) {
+		header {
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+		.theme-toggle {
+			display: block;
+			position: static;
+			flex-shrink: 0;
+		}
+		.search-form {
+			flex: 1;
+			min-width: 0;
+		}
+		.search-box {
+			min-width: 0;
+			width: 100%;
+		}
+		.search-button {
+			flex-shrink: 0;
+		}
+		main {
+			margin-left: 5px;
+		}
+	}
         
         [type="search"]::-webkit-search-cancel-button {
             -webkit-appearance: none;
