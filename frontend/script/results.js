@@ -5,7 +5,7 @@ const failed = urlParams.get('failed') || "false";
 const encodedQuery = encodeURIComponent(query);
 const page = parseInt(urlParams.get('page') || "0");
 const language = urlParams.get('lang') || "en-GB";
-const engine = urlParams.get('engine') || "google";
+const engine = urlParams.get('engine') || "auto";
 
 async function getUrlContents(url) {
     const response = await fetch(url);
@@ -130,6 +130,7 @@ function createPagination(totalPages = 9, currentPage = page) {
             return;
         }
         for (let result = 0; result < searchResults.length; result++) {
+		console.log(searchResults[result]);
             const resultDiv = document.createElement('div');
             resultDiv.className = 'result';
             

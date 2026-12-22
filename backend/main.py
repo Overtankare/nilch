@@ -150,7 +150,7 @@ def results():
     query = request.args.get("q")
     safe_search = request.args.get("safe")
     language = request.args.get("language")
-    backend = request.args.get("engine", "google")
+    backend = request.args.get("engine", "auto")
     
     if (language == None):
         language = "en-GB"
