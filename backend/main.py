@@ -73,7 +73,7 @@ def get_web_results(query: str, safe_search: str, is_videos: str, page: int, lan
     return None
 
 def get_img_results(query: str, backend: str, safe_search: str):
-    safe_search = "on" if safesearch == "strict" else "off"
+    safe_search = "on" if safe_search == "strict" else "off"
     results = DDGS().images(query=query, max_results=200, backend="bing", safesearch=safe_search)
     try:
         results = DDGS().images(query=query, max_results=200, backend=backend, safesearch=safe_search)
