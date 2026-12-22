@@ -40,7 +40,7 @@ function matchBang(query) {
         const result = bangs.find(item => item.t === cmd);
         if (result !== undefined) {
             if (search == "") {
-                window.location.href = "https://" + result.d;
+                window.location.href = `https://${result.d}`;
             } else {
                 const querySymbol = "{" + "{" + "{s}" + "}" + "}";
                 window.location.href = result.u.replace(querySymbol, encodeURIComponent(search));
@@ -106,7 +106,7 @@ function createPagination(totalPages = 9, currentPage = page) {
 // Wrap all async code in an IIFE
 (async function() {
     try {
-	    const url = `https://nilch-backend.onrender.com/api/search?q=${encodedQuery}&safe=${safeSearch}&page=${page}&language=${language}&engine=${engine}`;
+	    const url = `https://backend.nilch.xyz/api/search?q=${encodedQuery}&safe=${safeSearch}&page=${page}&language=${language}&engine=${engine}`;
 	    const resultsResponse = await getUrlContents(url);
 	    if (resultsResponse == "noquery") {
 		    document.getElementById("results").innerHTML = '<p>There was an error, please try again: noquery</p>';

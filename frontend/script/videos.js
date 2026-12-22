@@ -85,8 +85,7 @@ function createPagination(totalPages = 9, currentPage = page) {
 // Wrap all async code in an IIFE
 (async function() {
     try {
-        const url = "https://nilch-backend.onrender.com/api/search?videos=true&q=" + encodedQuery
-                        + "&safe=" + safeSearch + "&page=" + page;
+        const url = `https://backend.nilch.xyz/api/search?videos=true&q=${encodedQuery}&safe=${safeSearch}&page=${page}`;
         const resultsResponse = await getUrlContents(url);
         if (resultsResponse == "noquery") {
             document.getElementById("results").innerHTML = '<p>There was an error, please try again: noquery</p>';

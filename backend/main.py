@@ -6,7 +6,7 @@ from flask import Flask, jsonify, request, render_template, send_file
 from flask_cors import CORS
 
 WIKIPEDIA_API_HEADERS = {
-        "User-Agent": "nilch/1.0 (jake.stbu@gmail.com)"
+        "User-Agent": "nilch/1.0 (overtankare@nilch.xyz)"
 }
 
 DDG_API_HEADERS = {
@@ -63,10 +63,10 @@ def get_web_results(query: str, safe_search: str, is_videos: str, page: int, lan
     result_type = "videos" if is_videos else "web"
     try:
         if (is_videos):
-            results = DDGS().videos(query=query, max_results=10+int(page)*10, backend="duckduckgo", safesearch=safe_search)[int(page)*10:]
+            results = DDGS().videos(query=query, max_results=10+int(page)*10, backend="duckduckgo", safesearch=safe_search)
+            return add_recent_search(query, safe_search, is_videos, page, language, backend, results)
         else:
             results = DDGS().text(query=query, max_results=10+int(page)*10, safesearch=safe_search, region=language, backend=backend)
-            print(results)
             return add_recent_search(query, safe_search, is_videos, page, language, backend, results)
     except Exception:
         return []
