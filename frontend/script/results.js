@@ -5,7 +5,7 @@ const failed = urlParams.get('failed') || "false";
 const encodedQuery = encodeURIComponent(query);
 const page = parseInt(urlParams.get('page') || "0");
 const language = urlParams.get('lang') || "en-GB";
-const engine = urlParams.get('engine') || "mojeek";
+const engine = urlParams.get('engine') || "google";
 
 async function getUrlContents(url) {
     const response = await fetch(url);
@@ -106,16 +106,14 @@ function createPagination(totalPages = 9, currentPage = page) {
 // Wrap all async code in an IIFE
 (async function() {
     try {
-        const url = "https://unmappedstack.pythonanywhere.com/api/search?q=" + encodedQuery
-                        + "&safe=" + safeSearch + "&page=" + page + "&language=" + language + "&engine=" + engine;
-        const resultsResponse = await getUrlContents(url);
-        if (resultsResponse == "noquery") {
-            document.getElementById("results").innerHTML = '<p>There was an error, please try again: noquery</p>';
-            return;
+	    const url = `https://nilch-backend.onrender.com/api/search?q=${encodedQuery}&safe=${safeSearch}&page=${page}&language=${language}&engine=${engine}`;
+	    const resultsResponse = await getUrlContents(url);
+	    if (resultsResponse == "noquery") {
+		    document.getElementById("results").innerHTML = '<p>There was an error, please try again: noquery</p>';
+		    return;
         } else if (resultsResponse == "noresults") {
             if (failed == "true") {
                 document.getElementById("results").innerHTML = "<h1>Woah!</h1><p>nilch has been getting unexpected amounts of traffic, thousands of searches within an hour or two! Unfortunately, this means API limits have been surpassed. <br><br><b>This should be fixed within one day</b>.</p><br><a href='https://duckduckgo.com/" + encodeURIComponent(query) + "'>Search the same query on DuckDuckGo</a> until then?";
-                return;
                 return;
             } else {
                 window.location.url = window.location.url + "&failed=true";

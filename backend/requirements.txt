@@ -1,0 +1,5 @@
+requests
+ddgs
+Flask
+Flask-CORS
+gunicorn

@@ -55,9 +55,9 @@ function handleSearch(e) {
 
 // Wrap async code in IIFE
 (async function() {
-    try {
-        const url = "https://unmappedstack.pythonanywhere.com/api/images?q=" + encodedQuery
-                        + "&safe=" + safeSearch;
+	try {
+		const url = "https://nilch-backend.onrender.com/api/images?q=" + encodedQuery
+			+ "&safe=" + safeSearch;
         const response = await getUrlContents(url);
         if (response == "noquery") {
             document.getElementById("results").innerHTML = '<p>There was an error, please try again: noquery</p>';

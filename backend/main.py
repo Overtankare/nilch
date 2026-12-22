@@ -6,11 +6,11 @@ from flask import Flask, jsonify, request, render_template, send_file
 from flask_cors import CORS
 
 WIKIPEDIA_API_HEADERS = {
-    "User-Agent": "nilch/1.0 (jake.stbu@gmail.com)"
+        "User-Agent": "nilch/1.0 (jake.stbu@gmail.com)"
 }
 
 DDG_API_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 }
 
 models = ["bing", "brave", "google", "mojeek", "yahoo"]
@@ -40,7 +40,7 @@ def check_for_recent_search(query: str, safe_search: str, is_videos: str, langua
         "is_videos": is_videos,
         "language": language,
         "page": page,
-        "backed": backend
+        "backend": backend
     }
     for search in recent_searches:
         match = all(
@@ -63,22 +63,24 @@ def get_web_results(query: str, safe_search: str, is_videos: str, page: int, lan
     result_type = "videos" if is_videos else "web"
     try:
         if (is_videos):
-            results = DDGS().videos(query=query, max_results=10+int(page)*10, backend="bing", safesearch=safe_search)[int(page)*10:]
-            print(results)
-            return add_recent_search(query, safe_search, is_videos, page, "en-UK", "bing", results)
+            results = DDGS().videos(query=query, max_results=10+int(page)*10, backend="duckduckgo", safesearch=safe_search)[int(page)*10:]
         else:
-            results = DDGS().text(query=query, max_results=10+int(page)*10, backend=backend, safesearch=safe_search, region=language)[int(page)*10:]
+            results = DDGS().text(query=query, max_results=10+int(page)*10, safesearch=safe_search, region=language, backend=backend)
+            print(results)
             return add_recent_search(query, safe_search, is_videos, page, language, backend, results)
     except Exception:
         return []
     return None
 
-def get_img_results(query: str, safe_search: str):
+def get_img_results(query: str, backend: str, safe_search: str):
     if safe_search == "strict":
         safe_search = "on"
     else:
         safe_search = "off"
-    results = DDGS().images(query=query, max_results=200, backend="bing", safesearch=safe_search)
+    if backend == "bing" or backend == "duckduckgo":
+        results = DDGS().images(query=query, max_results=200, backend=backend, safesearch=safe_search)
+    else:
+        results = DDGS().images(query=query, max_results=200, backend="duckduckgo", safesearch=safe_search)
     return results
 
 def get_infobox(web_results, query):
@@ -149,9 +151,8 @@ def results():
     query = request.args.get("q")
     safe_search = request.args.get("safe")
     language = request.args.get("language")
-    backend = request.args.get("backend")
-    if (backend == None):
-        backend = "mojeek"
+    backend = request.args.get("engine", "google")
+    
     if (language == None):
         language = "en-GB"
     videos = True if request.args.get("videos") == "true" else False
@@ -188,4 +189,4 @@ def images():
     return results
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=False, host='0.0.0.0', port=5000)

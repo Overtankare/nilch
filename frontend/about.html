@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/x-icon" href="favicon.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | nilch</title>
-    <style>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+	<link rel="icon" type="image/x-icon" href="favicon.png">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>About | nilch</title>
+	<style>
         * {
             margin: 0;
             padding: 0;
@@ -125,14 +126,14 @@
     </style>
 </head>
 <body>
-    <button class="theme-toggle" onclick="toggleTheme()">Light Mode</button>
+	<button class="theme-toggle" onclick="toggleTheme()"><i class="bi bi-moon"></i></button>
 
-    <div class="content-wrapper">
-        <a href="/" class="back-link">← Back to Search</a>
+	<div class="content-wrapper">
+		<a href="/" class="back-link">← Back to Search</a>
         
-        <h1>About nilch</h1>
-        
-        <p>nilch aims to be the perfect search engine through simplicity. The biggest feature is a lack thereof. Just search like it's 2015.</p>
+		<h1>About nilch</h1>
+
+		<p>nilch aims to be the perfect search engine through simplicity. The biggest feature is a lack thereof. Just search like it's 2015.</p>
 
         <p>A major issue with G**gle, upon other huge search engines, is the AI forced down your throat. It's bad for the environment, slows down the page loading, and half the time isn't even correct. So nilch gets rid of that, naturally.</p>
 
@@ -140,32 +141,13 @@
 
         <p>Finally, nilch doesn't really track you. No cookies, no data taken, no information about you. Except unlike D*ckD*ckGo or whatever, privacy is a given with nilch, not the biggest selling point.</p>
 
+	<p>In December 2026, the project was taken over by GitHub user Overtankare, as original maintainer UnmappedStack no longer had time to maintain nilch. nilch may have a new maintainer, but its mission will always remain the same.</p>
+
         <div class="footer-links">
-            <a href="donate.html">Donate</a>
+            <a href="comingsoon.html">Donate</a>
             <a href="default.html">Set as Default</a>
         </div>
     </div>
-
-    <script>
-        function toggleTheme() {
-            const body = document.body;
-            const button = document.querySelector('.theme-toggle');
-            body.classList.toggle('light-mode');
-            
-            if (body.classList.contains('light-mode')) {
-                button.textContent = 'Dark Mode';
-                localStorage.setItem('theme', 'light');
-            } else {
-                button.textContent = 'Light Mode';
-                localStorage.setItem('theme', 'dark');
-            }
-        }
-        
-        // Load saved theme
-        if (localStorage.getItem('theme') === 'light') {
-            document.body.classList.add('light-mode');
-            document.querySelector('.theme-toggle').textContent = 'Dark Mode';
-        }
-    </script>
+    <script src="script/main.js"></script>
 </body>
 </html>
