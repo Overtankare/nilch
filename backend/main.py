@@ -91,7 +91,8 @@ def are_results_clean(results):
     return bool(results) and all(
         isinstance(result.get("href"), str)
         and not result.get("href", "").startswith("/go/v1")
-        and not "grokipedia.com" in result.get("href")
+        #this was far too strict, so commenting it out for now
+        #and not "grokipedia.com" in result.get("href")
         for result in results)
 
 def get_img_results(query: str, backend: str, safe_search: str):
