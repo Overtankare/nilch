@@ -13,7 +13,7 @@ DDG_API_HEADERS = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 }
 
-models = ["bing", "brave", "google", "mojeek", "yahoo"]
+engines = ["auto", "google", "bing", "mojeek", "brave", "duckduckgo", "startpage", "yandex", "yahoo"]
 
 recent_searches = []
 
@@ -53,32 +53,53 @@ def check_for_recent_search(query: str, safe_search: str, is_videos: str, langua
     return None
 
 def get_web_results(query: str, safe_search: str, is_videos: str, page: int, language: str, backend: str):
-    if safe_search == "strict":
-        safe_search = "on"
-    else:
-        safe_search = "off"
+    safe_search = "on" if safe_search == "strict" else "off"
     recent = check_for_recent_search(query, safe_search, is_videos, language, page, backend)
-    if (recent != None):
+    if recent != None:
         return recent
-    result_type = "videos" if is_videos else "web"
+    max_results = 10 + int(page) * 10
     try:
-        if (is_videos):
-            results = DDGS().videos(query=query, max_results=10+int(page)*10, backend="duckduckgo", safesearch=safe_search)
+        if is_videos:
+            #this doesn't work right now, as DDGS doesn't currently work with ddg. ddg is the only video backend.
+            results = list(DDGS().videos(query=query, max_results=max_results, backend="duckduckgo", safesearch=safe_search))
             return add_recent_search(query, safe_search, is_videos, page, language, backend, results)
         else:
-            results = DDGS().text(query=query, max_results=10+int(page)*10, safesearch=safe_search, region=language, backend=backend)
-            return add_recent_search(query, safe_search, is_videos, page, language, backend, results)
+            try:
+                results = list(DDGS().text(query=query, max_results=max_results, safesearch=safe_search, region=language, backend=backend))
+            except Exception:
+                results = []
+            if not are_results_clean(results):
+                for engine in engines:
+                    if engine == backend:
+                        continue
+                    try:
+                        results = list(DDGS().text(query=query, max_results=max_results, safesearch=safe_search, region=language, backend=engine))
+                        if are_results_clean(results):
+                            backend = engine
+                            break
+                    except Exception:
+                        continue
+            if not are_results_clean(results):
+                results = []
+        return add_recent_search(query, safe_search, is_videos, page, language, backend, results)
+
     except Exception:
+        app.logger.exception("Text search failed")
         return []
-    return None
+
+def are_results_clean(results):
+    return bool(results) and all(
+        isinstance(result.get("href"), str)
+        and not result.get("href", "").startswith("/go/v1")
+        and not "grokipedia.com" in result.get("href")
+        for result in results)
 
 def get_img_results(query: str, backend: str, safe_search: str):
     safe_search = "on" if safe_search == "strict" else "off"
-    results = DDGS().images(query=query, max_results=200, backend="bing", safesearch=safe_search)
     try:
         results = DDGS().images(query=query, max_results=200, backend=backend, safesearch=safe_search)
         return results
-    except Exception as e:
+    except Exception:
         app.logger.exception("Image search failed")
         return []
 
