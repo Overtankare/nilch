@@ -22,7 +22,7 @@ This project is under the Mozilla Public License 2.0. See the `LICENSE` file for
 
 ## Contact us
 
-Hey, it's me, Overtankare—the current owner of nilch. If you would like to contact me, either hop in the matrix room linked above or send an email to overtankare@nilch.xyz
+Hey, it's me, Overtankare—the current maintainer of nilch and owner of nilch.xyz. If you would like to contact me, either hop in the matrix room linked above or send an email to overtankare@nilch.xyz
 I'll try to get back to you within a couple of days.
 
 
